@@ -3,13 +3,14 @@ sdk: org.kde.Sdk
 runtime: org.kde.Platform
 runtime-version: '6.11'
 command: meganimus
-base: com.riverbankcomputing.PyQt.BaseApp
+base: io.qt.PySide.BaseApp
 base-version: '6.11'
-cleanup-commands:
-  - /app/cleanup-BaseApp.sh
 build-options:
   env:
     - BASEAPP_REMOVE_WEBENGINE=1
+    - BASEAPP_DISABLE_NUMPY=1
+cleanup-commands:
+  - /app/cleanup-BaseApp.sh
 
 finish-args:
   - --share=network
@@ -23,11 +24,9 @@ modules:
     sources:
       - type: git
         url: https://github.com/Kyuyrii/Meganimus.git
-        tag: '6.0'
-        commit: ff86819afc0cc7a894f38950d8e3e08bb8c4906f
+        tag: '9.0'
+        commit: cdbd2eb6bad36a98bc9330261205ee63b1c5841c
     build-commands:
       - make install PREFIX=/app
     modules:
-      - modules/python3-requests.yaml
-      - modules/python3-tomlkit.yaml
       - modules/python3-qtawesome.yaml
