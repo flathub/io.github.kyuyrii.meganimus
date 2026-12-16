@@ -19,12 +19,36 @@ finish-args:
   - --socket=fallback-x11
 
 modules:
+  - name: boost
+    buildsystem: simple
+    build-commands:
+      - ./bootstrap.sh --with-libraries=filesystem,stacktrace,iostreams,date_time,program_options,system
+      - ./b2 install variant=release link=shared runtime-link=shared --prefix=/app -j $FLATPAK_BUILDER_N_JOBS
+    sources:
+      - type: archive
+        url: https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.gz
+        sha256: 63439228b95bae035ca1c61c3e30fce9d85ffd1adb3ccb759ef99f017b9aa9c2
+
+  - name: innoextract
+    buildsystem: cmake-ninja
+    sources:
+      - type: git
+        url: https://github.com/crazy-max/innoextract.git
+        tag: 'v1.13.0'
+        commit: 21e1fd97083baf2c1ce41afb547ae6d273f4fcfb
+    config-opts:
+      - -DCMAKE_INSTALL_PREFIX=/app
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DUSE_LZMA=ON
+      - -DBUILD_DECRYPTION=ON
+      - -DSTRICT_USE=ON
+
   - name: Meganimus
     buildsystem: simple
     sources:
       - type: git
         url: https://github.com/Kyuyrii/Meganimus.git
-        tag: '11.0'
-        commit: 482eba86e31523bf0c9bd1665e938f390c7e70e3
+        tag: '12.0'
+        commit: c549593442dcffadcd95b70cc9e785642cb39d92
     build-commands:
       - make install PREFIX=/app
