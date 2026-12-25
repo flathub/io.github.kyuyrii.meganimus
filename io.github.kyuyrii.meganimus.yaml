@@ -1,10 +1,10 @@
 app-id: io.github.kyuyrii.meganimus
 sdk: org.kde.Sdk
 runtime: org.kde.Platform
-runtime-version: '6.11'
+runtime-version: '6.12'
 command: meganimus
 base: io.qt.PySide.BaseApp
-base-version: '6.11'
+base-version: '6.12'
 build-options:
   env:
     - BASEAPP_REMOVE_WEBENGINE=1
@@ -48,7 +48,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/Kyuyrii/Meganimus.git
-        tag: '15.2'
-        commit: 296b6bd394c2c42dc5412febb3bca3021d67a8c4
+        tag: '15.3'
+        commit: 53eadfcabc63cd2d0f3faa95ce4f13f5e8077aa4
     build-commands:
       - make install PREFIX=/app
