@@ -48,7 +48,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/Kyuyrii/Meganimus.git
-        tag: '15.3'
-        commit: 1ca6f09ac1559cf5ac2e41235bd4a82dee2b47de
+        tag: '15.4'
+        commit: 59d40ea8e4f3a494205902f0a251b31065fa5a69
     build-commands:
       - make install PREFIX=/app
